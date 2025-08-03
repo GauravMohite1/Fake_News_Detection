@@ -1,0 +1,6 @@
+Requirements
+
+Pip install Flask
+Pip install pandas
+Pip install tensorflow==2.15.0
+Pip install speechRecognition==3.8.1

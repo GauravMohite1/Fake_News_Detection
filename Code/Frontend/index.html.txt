@@ -1,0 +1,156 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detection</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #4d4d4c;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            background-image: url("./fake_news.png");
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 60%;
+            background: linear-gradient(to bottom right, #6bb5fb, #b6e2f8);
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease;
+        }
+
+        .container:hover {
+            background-color: #7a8c8c;
+        }
+
+        h1, h2 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        form {
+            text-align: center;
+            padding-bottom: 10px;
+        }
+
+        label {
+            font-size: 18px;
+            color: #555;
+            display: block;
+            margin-bottom: 0px;
+        }
+
+        textarea, input[type="file"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 5px;
+            box-sizing: border-box;
+            border: 2px solid #00a6ff;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        textarea:focus,
+        input[type="file"]:focus {
+            border-color: #4caf50;
+            outline: none;
+        }
+
+        input[type="submit"] {
+            background: linear-gradient(to bottom right, #008989, #6fbee5);
+            color: white;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0a9511;
+        }
+
+        p {
+            color: #777;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 25px;
+            padding: 10px 0;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1:hover {
+            color: #fff;
+            background: linear-gradient(to bottom right, #008989, #6fbee5);
+        }
+
+        .prediction:hover{
+            border: 2px solid transparent;
+            border-radius: 20px;
+            background-color: #77c2e8;
+        }
+
+        ::placeholder {
+            color: black; /* Change the color to black */
+        }
+    </style>
+</head>
+<body>
+   
+
+
+    <div class="container">
+        <h1>Identification Of Fake News In Hindi Language</h1>
+
+        <!-- Text Input Form -->
+        <form action="/predict_text" method="post">
+            <label for="user_input">Enter Hindi news article:</label><br>
+            <textarea id="user_input" name="user_input" rows="2" required></textarea><br>
+            <input type="submit" value="Predict (Text)">
+        </form>
+        
+        <!-- Audio Input Form -->
+        <form action="/predict_audio" method="post" enctype="multipart/form-data">
+            <label for="audio_data">Upload Hindi audio file:</label><br>
+            <input type="file" id="audio_data" name="audio_data" accept=".wav" required><br>
+            <input type="submit" value="Predict (Audio)">
+        </form>
+
+        <!-- Image Input Form -->
+        <form action="/predict_image" method="post" enctype="multipart/form-data">
+            <label for="image_data">Upload Image:</label><br>
+            <input type="file" id="image_data" name="image_data" accept="image/*" required><br>
+            <input type="submit" value="Predict (Image)">
+        </form>
+
+        <!-- Prediction Section -->
+        <div class="prediction">
+            {% if prediction %}
+            <h2>Prediction:</h2>
+            <h2 style="color: #45a049 ;">{{ prediction }}</h2>
+            <p style="color: #555 ;font-size:17px;">Input Text: {{ user_input }}</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
